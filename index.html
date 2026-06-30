@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ASE certified mobile mechanic in Sterling Heights, MI. Diagnostics, brakes, engine, transmission, suspension work. We come to you.">
+  <title>Mobile Mechanic | ASE Certified | Sterling Heights, MI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red: #B91C1C;
+      --black: #0A0A0A;
+      --charcoal: #1A1A1A;
+      --gunmetal: #2A2A2A;
+      --light-bg: #F7F5F2;
+      --white: #FFFFFF;
+      --text: #0F0F0F;
+      --text-gray: #6B7280;
+      --border: #E5E7EB;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--light-bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(255,255,255,.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--black);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--text-gray);
+      text-decoration: none;
+      transition: color .3s;
+    }
+
+    .nav-links a:hover { color: var(--red); }
+
+    .phone-link {
+      font-weight: 600;
+      color: var(--black);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .cta-btn {
+      background: var(--red);
+      color: white;
+      padding: .8rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(185,28,28,.3);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--black) 0%, var(--charcoal) 50%, var(--gunmetal) 100%);
+      color: white;
+      padding: 160px 0 100px;
+      margin-top: 70px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      margin-bottom: 1rem;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .hero-accent { color: var(--red); }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.85);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      line-height: 1.7;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      background: rgba(185,28,28,.2);
+      border: 1px solid rgba(185,28,28,.4);
+      color: rgba(255,255,255,.9);
+      padding: .5rem 1rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .badge-dot { width: 6px; height: 6px; background: var(--red); border-radius: 50%; }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all .3s;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(185,28,28,.35);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 2px solid rgba(255,255,255,.3);
+      cursor: pointer;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all .3s;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255,255,255,.6);
+      background: rgba(255,255,255,.05);
+    }
+
+    /* Marquee */
+    .marquee {
+      background: var(--red);
+      color: white;
+      padding: 1rem 0;
+      font-size: .8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-content {
+      display: inline-flex;
+      gap: 3rem;
+      animation: scroll 40s linear infinite;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Sections */
+    section {
+      padding: 6rem 0;
+    }
+
+    section.light { background: var(--light-bg); }
+    section.dark { background: var(--black); color: white; }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 3rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-head h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 400;
+      margin-bottom: .5rem;
+    }
+
+    .section-head p {
+      font-size: 1.05rem;
+      color: var(--text-gray);
+      line-height: 1.7;
+    }
+
+    .dark .section-head p { color: rgba(255,255,255,.75); }
+
+    .kicker {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1rem;
+    }
+
+    /* About Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      margin-top: .5rem;
+    }
+
+    .about-text p {
+      color: var(--text-gray);
+      margin-bottom: 1.2rem;
+      line-height: 1.8;
+    }
+
+    .stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--red);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--text-gray);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .about-image {
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, var(--charcoal), var(--gunmetal));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-gray);
+      font-size: .8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,.1);
+    }
+
+    .service-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: .5rem;
+    }
+
+    .service-card p {
+      color: var(--text-gray);
+      font-size: .95rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .service-price {
+      display: inline-block;
+      font-size: .8rem;
+      font-weight: 700;
+      background: rgba(185,28,28,.1);
+      color: var(--red);
+      padding: .4rem .8rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+    }
+
+    .process-step {
+      text-align: center;
+    }
+
+    .step-number {
+      width: 60px;
+      height: 60px;
+      background: var(--red);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 10px 30px rgba(185,28,28,.3);
+    }
+
+    .process-step h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: .5rem;
+    }
+
+    .process-step p {
+      color: rgba(255,255,255,.75);
+      line-height: 1.6;
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .stars {
+      color: #FCD34D;
+      font-size: 1rem;
+      letter-spacing: .1em;
+      margin-bottom: 1rem;
+    }
+
+    .review-text {
+      color: rgba(255,255,255,.85);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+      font-size: .95rem;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .reviewer-avatar {
+      width: 40px;
+      height: 40px;
+      background: var(--red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    .reviewer-name {
+      font-weight: 600;
+      display: block;
+      color: white;
+    }
+
+    .reviewer-city {
+      font-size: .8rem;
+      color: rgba(255,255,255,.6);
+    }
+
+    /* Service Area */
+    .area-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .chip {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: .75rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: .9rem;
+      transition: all .3s;
+    }
+
+    .chip:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-card {
+      background: var(--charcoal);
+      border-radius: 20px;
+      padding: 3rem;
+      color: white;
+    }
+
+    .contact-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    .contact-card p {
+      color: rgba(255,255,255,.75);
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .phone-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--red);
+      margin-bottom: 2rem;
+      text-decoration: none;
+      display: block;
+      transition: color .3s;
+    }
+
+    .phone-number:hover { color: white; }
+
+    .hours {
+      background: rgba(255,255,255,.05);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .hours h4 {
+      font-size: .9rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .hours-table {
+      width: 100%;
+      font-size: .9rem;
+    }
+
+    .hours-table td {
+      padding: .5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      color: rgba(255,255,255,.75);
+    }
+
+    .hours-table td:last-child {
+      text-align: right;
+      color: white;
+      font-weight: 600;
+    }
+
+    .trust-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .trust-item {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .trust-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .trust-content h4 {
+      font-weight: 600;
+      margin-bottom: .25rem;
+      color: var(--black);
+    }
+
+    .trust-content p {
+      font-size: .85rem;
+      color: var(--text-gray);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--black);
+      color: rgba(255,255,255,.6);
+      padding: 3rem 0;
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    footer strong { color: white; font-family: 'DM Serif Display', serif; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { gap: 1rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .services-grid, .process-grid, .reviews-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="container">
+    <div class="nav-bar">
+      <div class="logo">⚙ Mobile Mechanic</div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#area">Service Area</a></li>
+          <li><a href="tel:+15862752253" class="phone-link">📞 (586) 275-2253</a></li>
+          <li><a href="tel:+15862752253" class="cta-btn">Call Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <h1>We Come <span class="hero-accent">to You</span></h1>
+    <p>ASE certified mobile mechanic serving Sterling Heights and Metro Detroit. Professional repairs. Zero waiting rooms. Same-day service.</p>
+
+    <div class="hero-badges">
+      <span class="badge"><span class="badge-dot"></span> ASE Certified</span>
+      <span class="badge"><span class="badge-dot"></span> Licensed & Insured</span>
+      <span class="badge"><span class="badge-dot"></span> Same-Day Service</span>
+      <span class="badge"><span class="badge-dot"></span> 7 Days/Week</span>
+    </div>
+
+    <div class="hero-buttons">
+      <a href="tel:+15862752253" class="btn-primary">📞 Call Now for a Quote</a>
+      <a href="#services" class="btn-secondary">View Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee">
+  <div class="marquee-content">
+    <span>Diagnostics</span>
+    <span>Brakes</span>
+    <span>Tune-Ups</span>
+    <span>Suspension</span>
+    <span>Engine Work</span>
+    <span>Transmissions</span>
+    <span>Oil Changes</span>
+    <span>Same-Day Service</span>
+    <span>ASE Certified</span>
+    <span>Diagnostics</span>
+    <span>Brakes</span>
+    <span>Tune-Ups</span>
+    <span>Suspension</span>
+    <span>Engine Work</span>
+    <span>Transmissions</span>
+  </div>
+</div>
+
+<!-- About -->
+<section id="about" class="light">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="kicker">About</span>
+        <h3>Shop-Quality Work, Right in Your Driveway</h3>
+        <p>No more waiting rooms. No more tow trucks. No more guessing. As a certified and licensed mechanic, I bring the full shop experience to wherever you are—home, office, parking lot, roadside.</p>
+        <p>Years in professional shops taught me one thing: most people don't have time to drop off their car and wait. So I took my tools, certifications, and expertise on the road. Same quality work. Zero hassle for you.</p>
+        <p>Every job gets full attention, proper tools, and quality parts. Transparent pricing. No hidden fees. I'll explain what's wrong in plain English before I turn a single wrench.</p>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-number">ASE</span>
+            <span class="stat-label">Certified</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Licensed</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">7</span>
+            <span class="stat-label">Days/Week</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-image">Photo</div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="light">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Services</span>
+      <h2>Everything Your Car Needs. At Your Door.</h2>
+      <p>Full-service mobile mechanic. From routine maintenance to major repairs, all performed at your location with professional-grade tools and parts.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">🔍</span>
+        <h3>Diagnostics</h3>
+        <p>Full computer diagnostics with professional-grade scan tools. Know exactly what's wrong before spending a dollar.</p>
+        <span class="service-price">Starting at $75</span>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">🛑</span>
+        <h3>Brakes</h3>
+        <p>Pads, rotors, calipers, brake lines, and fluid flushes. Complete brake service. Your safety is the priority.</p>
+        <span class="service-price">Starting at $150</span>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">⚙️</span>
+        <h3>Tune-Ups</h3>
+        <p>Spark plugs, filters, fluids, belts, and full system checks. Keep your engine running smooth and efficient.</p>
+        <span class="service-price">Starting at $120</span>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">🚗</span>
+        <h3>Suspension</h3>
+        <p>Shocks, struts, control arms, ball joints. If your ride feels rough or pulls to one side, it's time. Ride smooth again.</p>
+        <span class="service-price">Starting at $200</span>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">🔧</span>
+        <h3>Engine Work</h3>
+        <p>From timing chains and head gaskets to full rebuilds. Complex engine repairs handled with precision. Solid work.</p>
+        <span class="service-price">Call for Quote</span>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">⚡</span>
+        <h3>Transmissions</h3>
+        <p>Fluid changes, solenoid replacements, valve body work. Slipping, hard shifting, or warning lights. Get it checked.</p>
+        <span class="service-price">Call for Quote</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="dark">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Process</span>
+      <h2>Three Simple Steps</h2>
+      <p>No drop-offs. No waiting rooms. No rental cars. Getting your car fixed should be the easiest part of your day.</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="step-number">1</div>
+        <h3>Call or Text</h3>
+        <p>Tell me what's going on with your car. Describe the issue, make and model, and location. I'll give you a straight answer and quote on the spot.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">2</div>
+        <h3>I Come to You</h3>
+        <p>Your driveway, office parking lot, apartment complex. Wherever your car is, that's where I'll be. Same-day appointments available.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">3</div>
+        <h3>Problem Solved</h3>
+        <p>Professional repair with quality parts. I'll walk you through everything and answer questions. You're back on the road.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="dark">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Reviews</span>
+      <h2>What Customers Are Saying</h2>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Called in the morning, he was at my house by lunch. Fixed my brakes right in the driveway for less than the shop quoted. Honest, fast, and knows what he's doing."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">M</div>
+          <div>
+            <span class="reviewer-name">Mike R.</span>
+            <span class="reviewer-city">Sterling Heights, MI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"My check engine light came on and I had no clue. He diagnosed it in my parking lot, explained everything clearly, and fixed it the same day."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">S</div>
+          <div>
+            <span class="reviewer-name">Sarah T.</span>
+            <span class="reviewer-city">Warren, MI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"I've been going to shops for years and always felt overcharged. This guy is the real deal. ASE certified, on time, and the quote price is what you pay."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">D</div>
+          <div>
+            <span class="reviewer-name">David K.</span>
+            <span class="reviewer-city">Troy, MI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Transmission was slipping bad. He came out, ran diagnostics, turned out it was a solenoid issue. Saved me thousands. Straightforward, fair, and knowledgeable."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">A</div>
+          <div>
+            <span class="reviewer-name">Ahmad J.</span>
+            <span class="reviewer-city">Shelby Township, MI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Service Area -->
+<section id="area" class="light">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Coverage</span>
+      <h2>Service Area</h2>
+      <p>Serving Sterling Heights and the greater Metro Detroit area. If you're nearby, I'll come to you.</p>
+    </div>
+
+    <div class="area-chips">
+      <span class="chip">📍 Sterling Heights</span>
+      <span class="chip">📍 Troy</span>
+      <span class="chip">📍 Warren</span>
+      <span class="chip">📍 Shelby Township</span>
+      <span class="chip">📍 Clinton Township</span>
+      <span class="chip">📍 Macomb Township</span>
+      <span class="chip">📍 Utica</span>
+      <span class="chip">📍 Rochester Hills</span>
+      <span class="chip">📍 Royal Oak</span>
+      <span class="chip">📍 Madison Heights</span>
+      <span class="chip">📍 Roseville</span>
+      <span class="chip">📍 Detroit</span>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="light">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Contact</span>
+      <h2>Ready to Get It Fixed</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Get in Touch</h3>
+        <p>Call or text for a free quote. Same-day appointments available 7 days a week.</p>
+
+        <a href="tel:+15862752253" class="phone-number">(586) 275-2253</a>
+
+        <div class="hours">
+          <h4>Hours</h4>
+          <table class="hours-table">
+            <tr>
+              <td>Monday / Friday</td>
+              <td>7:00 AM / 7:00 PM</td>
+            </tr>
+            <tr>
+              <td>Saturday</td>
+              <td>8:00 AM / 5:00 PM</td>
+            </tr>
+            <tr>
+              <td>Sunday</td>
+              <td>9:00 AM / 3:00 PM</td>
+            </tr>
+          </table>
+        </div>
+
+        <a href="tel:+15862752253" class="btn-primary" style="width:100%; justify-content:center;">📞 Call Now</a>
+      </div>
+
+      <div class="trust-badges">
+        <div class="trust-item">
+          <div class="trust-icon">⚙</div>
+          <div class="trust-content">
+            <h4>ASE Certified</h4>
+            <p>National Institute for Automotive Service Excellence. Tested, verified, and accountable.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">📋</div>
+          <div class="trust-content">
+            <h4>Licensed & Insured</h4>
+            <p>Fully licensed to operate in Michigan. Liability insurance on every job.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">💰</div>
+          <div class="trust-content">
+            <h4>Transparent Pricing</h4>
+            <p>The quote I give you is the price you pay. No hidden fees. No surprises.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">⚡</div>
+          <div class="trust-content">
+            <h4>Same-Day Service</h4>
+            <p>Most jobs scheduled and completed the same day you call. Mornings, evenings, weekends.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <strong>Mobile Mechanic</strong><br>
+    ASE Certified | Licensed | Insured<br>
+    Sterling Heights & Metro Detroit, MI<br>
+    <a href="tel:+15862752253" style="color: rgba(255,255,255,.75); text-decoration:none;">(586) 275-2253</a><br><br>
+    &copy; 2026 Mobile Mechanic. All rights reserved.<br>
+    <span style="font-size:.8rem;">Site by <a href="#" style="color: rgba(255,255,255,.5); text-decoration:none;">Rana Studio</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
